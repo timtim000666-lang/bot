@@ -1,0 +1,30 @@
+from aiogram import Bot, Dispatcher, executor, types
+
+# Замените 'YOUR_BOT_TOKEN' на реальный токен бота от @BotFather
+API_TOKEN = '8271218748:AAHeJIQMXcN66Y0XglVcUByyIV0w9fPyS5c'
+
+# Инициализация бота и диспетчера
+bot = Bot(token=API_TOKEN)
+dp = Dispatcher(bot)
+
+# Обработчик команды /start
+@dp.message_handler(commands=['start'])
+async def send_welcome(message: types.Message):
+    await message.reply("Привет! Как дела?")
+
+# Обработчик текстовых сообщений
+@dp.message_handler(content_types=types.ContentType.TEXT)
+async def echo(message: types.Message):
+    text = message.text.lower()
+    
+    if 'привет' in text:
+        await message.answer("Привет! Как твои дела?")
+    elif 'как дела' in text:
+        await message.answer("Всё отлично! А у тебя?")
+    elif 'норм' in text or 'хорошо' in text:
+        await message.answer("Это радует! 😊")
+    else:
+        await message.answer("Я просто бот, я понимаю только приветствия и вопросы о делах")
+
+if __name__ == '__main__':
+    executor.start_polling(dp, skip_updates=True)
